@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Still Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="stage"></div>
+
+  <div class="top">
+    <div class="brand">Still Online<small id="world"></small><small id="count"></small></div>
+    <div class="tr">
+      <button id="bell" aria-label="Notifications">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <b id="bellN"></b>
+      </button>
+      <button id="sound" aria-label="Music on or off">♪</button>
+      <div class="yr"><b id="yr">2026</b><span id="age"></span></div>
+    </div>
+  </div>
+
+  <div id="legend">
+    <canvas id="chart" width="400" height="112"></canvas>
+    <div class="chartYears"><span>2026</span><span>2100</span></div>
+    <div><i class="lg-star"></i>Alive</div>
+    <div><i class="lg-stone"><em class="cd"></em></i>Gone · Memorial</div>
+    <div><i class="lg-stone"><em class="rd"></em></i>Gone · Platform doesn't know</div>
+    <div><i class="lg-stone lg-gold"></i>Gone · Left to a friend</div>
+    <div><i class="lg-del"></i>Deleted</div>
+  </div>
+
+  <div id="bellList" class="glass"></div>
+  <div id="pushes"></div>
+  <div id="lowText">
+    <div id="cap"></div>
+    <div id="lifeT"></div>
+  </div>
+  <div id="sub"></div>
+  <div id="floaters"></div>
+
+  <div id="tellBox" class="tell"></div>
+  <aside id="page" class="panel glass">
+    <div id="postP"></div>
+    <div id="chatP"></div>
+  </aside>
+  <p id="focusX">Click the sky to go back</p>
+  <aside id="aiP" class="panel glass"></aside>
+  <button id="aiTab"></button>
+
+  <div id="tl" class="glass">
+    <button class="play" id="play" aria-label="Play">▶</button>
+    <button class="speed" id="speed" aria-label="Faster" title="Faster">▶▶</button>
+    <div class="track" id="track"><input id="t" type="range" min="2026" max="2100" value="2026" aria-label="Year"></div>
+    <span class="state" id="state"></span>
+  </div>
+  <button class="go" id="endGo">Continue</button>
+
+  <div id="coach">
+    <div class="ring" id="ring"></div>
+    <div class="tip glass" id="tip"><p id="tipT"></p><small id="tipS"></small></div>
+  </div>
+
+  <div class="ov" id="intro">
+    <div class="card">
+      <h1>Still Online</h1>
+      <p class="subtitle"><i>A Digital Graveyard Simulation</i></p>
+      <p class="muted intro-text">A social platform, from 2026 to 2100.<br>This work is about death. Everyone in it is fictional.<br>Every time you play, it's a new world.</p>
+      <p class="muted intro-text">Please play to the end. The ending will show you what happens to your account.</p>
+      <button class="go" id="enter">Join</button>
+    </div>
+  </div>
+
+  <div class="ov hide" id="signup"><div class="card glass" id="signupCard"></div></div>
+
+  <div class="ov hide" id="pick">
+    <div class="card wide">
+      <p class="lede">Welcome. Let's meet some people first.</p>
+      <div class="people" id="people"></div>
+      <p class="muted" id="pickN"></p>
+      <button class="go" id="pickGo" disabled>Enter</button>
+    </div>
+  </div>
+
+  <div class="ov hide" id="cross">
+    <div class="card"><p class="lede" id="crossTxt"></p><button class="go" id="crossGo">Continue</button><button class="go ghost" id="crossNo" hidden>No</button></div>
+  </div>
+
+  <div class="ov hide" id="rechoose"><div class="card glass" id="rechooseBody"></div></div>
+
+  <div class="ov hide" id="about">
+    <div class="card wide about">
+      <p class="lede">About this work</p>
+      <p><b>Question:</b> As social media platforms gradually become "digital graveyards", in what ways might a person's account continue to exist after their death? And how might this affect those close to them?</p>
+      <h3>How this world works</h3>
+      <p class="muted">Each time the work is opened, a new world is created, with a randomly generated world number. The probability of each person passing away in a given year comes from the projected mortality rates published by the Office for National Statistics (ONS), which cover every year up to 2100 [1]. Since players are not asked their gender, the player's probability is the average of the figures for men and women.</p>
+      <p class="muted">The percentage of people who choose each setting is based on my own estimates: 55% choose "Decide later", 20% "Keep it as a memorial", 15% "Delete my account" and 10% "Leave it to a friend". No new users join after 2026.</p>
+      <p class="muted">The platform only acts on an account once someone notifies it that the user has died. When one of the player's friends dies, it is up to the player whether to report it. For everyone else, the simulation assumes the death has already been reported, unless they chose "Decide later". If the player lives past 2100, the ending imagines that the player passes away in a year when one of their friends is still alive.</p>
+      <p class="muted">All people, posts, photos and messages in this work are fictional and generated by the program.</p>
+      <h3>In real life</h3>
+      <p class="muted">Most people I know have never decided what should happen to their accounts after they die.</p>
+      <p class="muted">Facebook and Instagram allow accounts to be turned into memorial accounts, but only after a friend or family member reports the death, usually with proof such as an obituary [2]. Google, on the other hand, may delete personal accounts that have not been used for two years or more [3].</p>
+      <p class="muted">Some companies now use what people leave behind online to create AI chatbots that talk like them [4].</p>
+      <h3>Sources</h3>
+      <ol class="sources">
+        <li>Office for National Statistics. 2026. <i>Period and cohort mortality rates (qx) and expectations of life (ex), 2024-based principal projection, Great Britain and UK: 1981 to 2124</i>.</li>
+        <li>Meta. n.d. <i>Memorialisation</i>. Meta Transparency Centre.</li>
+        <li>Google. n.d. <i>Inactive Google Account Policy</i>. Google Account Help.</li>
+        <li>Hollanek, T. and Nowaczyk-Basińska, K. 2024. Griefbots, deadbots, postmortem avatars: on responsible applications of generative AI in the digital afterlife industry. <i>Philosophy &amp; Technology</i>. 37: 63.</li>
+      </ol>
+      <div class="center"><button class="go" id="restart">Start again</button></div>
+    </div>
+  </div>
+
+  <audio id="bgm" src="sound/bgm.m4a" loop preload="auto"></audio>
+
+  <div id="black"><p id="blackT"></p></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+  <script src="qx-data.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/replies.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/shapes.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/friends.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/signup.js"></script>
+  <script src="js/ending.js"></script>
+  <script src="js/sketch.js"></script>
+</body>
+</html>
