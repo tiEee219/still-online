@@ -792,8 +792,13 @@ function deleteEnding(F) {
     {
       time: 2400, start: function () {
         phone.screen = 'photo';
-        phone.photo = makePhoto(F, photo !== null);
-        phone.caption = photo ? photo.year + ' · you and ' + u.name + ' ' + personaOf(u).place : 'Your post';
+        if (photo) {
+          phone.photo = makePhoto(F, true);
+          phone.caption = photo.year + ' · you and ' + u.name + ' ' + personaOf(u).place;
+        } else {
+          phone.photo = postCard(phone.items[0]);
+          phone.caption = 'Your post';
+        }
       }
     },
     {
@@ -820,6 +825,24 @@ function deleteEnding(F) {
       }
     }
   ];
+}
+
+function postCard(item) {
+  let g = createGraphics(240, 150);
+  g.pixelDensity(2);
+  g.noStroke();
+  g.fill(16, 20, 31);
+  g.rect(0, 0, 240, 150, 10);
+  g.fill(INK[0], INK[1], INK[2]);
+  g.textFont(SERIF);
+  g.textSize(17);
+  g.textAlign(LEFT, TOP);
+  g.text(item.text, 18, 22, 204, 90);
+  g.fill(MUTE[0], MUTE[1], MUTE[2]);
+  g.textFont(SANS);
+  g.textSize(10);
+  g.text(item.small, 18, 124);
+  return g;
 }
 
 function memorialEnding(F) {
