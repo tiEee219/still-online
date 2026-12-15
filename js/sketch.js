@@ -342,10 +342,13 @@ function drawFriendLines(year) {
 
     if (status === 'entrust') {
       let T = trusteeOf(u);
-      stroke(232, 196, 106, 160);
+      let gone = trusteeGone(u, year);
+      stroke(232, 196, 106, gone ? 60 : 160);
       strokeWeight(1);
+      if (gone) drawingContext.setLineDash([3, 5]);
       line(u.px, u.py, T.px, T.py);
-      glow(T.px, T.py, 10, COL.goldLight, 0.5);
+      drawingContext.setLineDash([]);
+      if (!gone) glow(T.px, T.py, 10, COL.goldLight, 0.5);
     }
   }
 

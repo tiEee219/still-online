@@ -699,7 +699,7 @@ function buildScene(kind) {
   if (kind !== 'later' && first !== null) {
     steps.push({
       time: 4000, start: function () {
-        subtitle('You never notified the platform about ' + users[first].name + '.<br>But ' + users[F].name + ' notified it about you.');
+        subtitle('You never notified the platform about ' + fullStop(users[first].name) + '<br>But ' + users[F].name + ' notified it about you.');
       }
     });
   }
@@ -900,7 +900,7 @@ function entrustEnding() {
     return [
       {
         time: 4000, start: function () {
-          subtitle('You gave your account to ' + T.name + '.<br>But ' + T.name + ' died in ' + T.deathYear + '.');
+          subtitle('You gave your account to ' + fullStop(T.name) + '<br>But ' + T.name + ' died in ' + T.deathYear + '.');
           lookAtFriends();
         }
       },
@@ -926,7 +926,7 @@ function entrustEnding() {
       time: 3400, start: function () {
         let words = 'Now ' + T.name + ' looks after your account.';
         let L = state.lookAfter;
-        if (L && L.friend !== state.trustee && toldPlatform(L.friend, filmYear())) words += '<br>Like you did for ' + users[L.friend].name + '.';
+        if (L && L.friend !== state.trustee && toldPlatform(L.friend, filmYear())) words += '<br>Like you did for ' + fullStop(users[L.friend].name);
         subtitle(words);
         lookAtFriends();
         newPhone('pending');

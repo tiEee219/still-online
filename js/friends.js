@@ -108,7 +108,8 @@ function showPosts(f) {
   html += '</div></div><div class="tags">';
   if (status === 'deleted') html += '<span class="chip">Deleted</span>';
   if (status === 'memorial') html += '<span class="chip c">Memorial</span>';
-  if (status === 'entrust') html += '<span class="chip g">Run by ' + safe(trusteeOf(u).name) + '</span>';
+  if (status === 'entrust' && trusteeGone(u, state.year)) html += '<span class="chip g">' + STATUS_LABELS.entrust + '</span>';
+  else if (status === 'entrust') html += '<span class="chip g">Run by ' + safe(trusteeOf(u).name) + '</span>';
   if (status === 'later') html += '<span class="chip r">Last appeared in ' + (u.deathYear - 1) + '</span>';
   html += '<span class="memn">' + memoryText(f) + '</span></div></div>';
 
@@ -132,7 +133,10 @@ function showPosts(f) {
   } else {
     html += postsHtml(u, status);
     if (status === 'entrust' && u.trustee === -1) html += '<p class="sys">You look after this account.</p>';
-    else if (status === 'entrust') html += '<p class="sys">' + safe(trusteeOf(u).name) + ' looks after this account.</p>';
+    else if (status === 'entrust' && trusteeGone(u, state.year)) {
+      let T = trusteeOf(u);
+      html += '<p class="sys">' + safe(u.name) + ' left this account to ' + safe(T.name) + ', but ' + safe(T.name) + ' died in ' + T.deathYear + '.</p>';
+    } else if (status === 'entrust') html += '<p class="sys">' + safe(trusteeOf(u).name) + ' looks after this account.</p>';
   }
 
   let scroll = $('postP').scrollTop;

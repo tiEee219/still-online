@@ -145,7 +145,7 @@ let LOOK_AFTER_REQUESTS = [
     yes: 'You send them the photos. They say thank you.', no: 'You leave it. No one asks again.'
   },
   {
-    text: "{name}'s daughter wants to read {name}'s messages.", buttons: ['Let her', 'Say no'],
+    text: "{name}'s sister wants to read {name}'s messages.", buttons: ['Let her', 'Say no'],
     yes: 'She reads them all night.', no: 'She says she understands. She sounds very sad.'
   },
   {

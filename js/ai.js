@@ -8,7 +8,7 @@ function launchAI(f, year) {
 function askAboutAI(f, year) {
   let u = users[f];
   let him = u.sex === 'f' ? 'her' : 'him';
-  messageScreen(year + '<br>New on Still Online: AI.<br><br>' + safe(u.name) + " hasn't been online for " + howMany(year - u.deathYear, 'year', 'years') + '.<br>' +
+  messageScreen(year + '<br>New on Still Online: AI.<br><br>' + safe(u.name) + " hasn't been online for " + howMany(year - u.deathYear + 1, 'year', 'years') + '.<br>' +
     'Has ' + sheHe(u).toLowerCase() + ' passed away?<br>Notify us to try out the AI feature, and you can talk to ' + him + ' again.',
     'Notify us and start chatting', function () {
       tellPlatform(f);

@@ -228,6 +228,10 @@ function trusteeOf(u) {
   return users[u.trustee];
 }
 
+function trusteeGone(u, year) {
+  return u.trustee !== -1 && isGone(users[u.trustee], year);
+}
+
 function personaOf(u) {
   return u.persona || STRANGER;
 }
