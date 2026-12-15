@@ -1016,9 +1016,10 @@ function laterEnding(F) {
     steps.push(friendDiesStep(u, 4200));
     steps.push({
       time: 9000, start: function () {
-        if (u.setting === 'later') {
+        let status = statusOf(u, filmYear());
+        if (status === 'later') {
           subtitle('Both of you have passed away.<br>The birthday reminders still go back and forth.');
-        } else if (u.setting === 'delete') {
+        } else if (status === 'deleted') {
           subtitle('Both of you have passed away. ' + u.name + "'s account is deleted.<br>Your account still sends birthday reminders, but they never reach anyone.");
         } else {
           subtitle('Both of you have passed away.<br>Your account still sends birthday reminders, but no one responds.');
@@ -1053,11 +1054,11 @@ function reminderLoop(F, run) {
 
 function birthdayLoop(F, run) {
   if (run !== birthdayRun) return;
-  let setting = users[F].setting;
+  let status = statusOf(users[F], filmYear());
   sendSpark(-1, F, 1100, function () {
-    if (setting !== 'delete') showBubble(F, 'Today is ' + state.nickname + "'s birthday", 1100, true);
-  }, COL.birthday, setting === 'delete');
-  if (setting === 'later') {
+    if (status !== 'deleted') showBubble(F, 'Today is ' + state.nickname + "'s birthday", 1100, true);
+  }, COL.birthday, status === 'deleted');
+  if (status === 'later') {
     setTimeout(function () {
       sendSpark(F, -1, 1100, function () { showBubble(-1, 'Today is ' + users[F].name + "'s birthday", 1100, true); }, COL.birthday);
     }, 1250);
